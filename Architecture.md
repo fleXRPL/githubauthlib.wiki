@@ -26,9 +26,13 @@ graph TB
     GT --> EH
     EH --> Logger
 
-    style GT fill:#f9f,stroke:#333,stroke-width:2px
-    style TV fill:#bbf,stroke:#333,stroke-width:2px
-    style EH fill:#fbf,stroke:#333,stroke-width:2px
+    style GT fill:#e1bee7,stroke:#333,stroke-width:2px
+    style TV fill:#bbdefb,stroke:#333,stroke-width:2px
+    style EH fill:#c8e6c9,stroke:#333,stroke-width:2px
+    style M fill:#f5f5f5,stroke:#333,stroke-width:2px
+    style W fill:#f5f5f5,stroke:#333,stroke-width:2px
+    style L fill:#f5f5f5,stroke:#333,stroke-width:2px
+    style Logger fill:#f5f5f5,stroke:#333,stroke-width:2px
 ```
 
 ## CI/CD Pipeline Flow
@@ -54,8 +58,18 @@ flowchart TD
     Merge --> Tag[Version Tag]
     Tag --> Publish[Publish to PyPI]
     
-    style PR fill:#f96,stroke:#333,stroke-width:2px
-    style Publish fill:#9f6,stroke:#333,stroke-width:2px
+    style PR fill:#e1bee7,stroke:#333,stroke-width:2px
+    style Publish fill:#c8e6c9,stroke:#333,stroke-width:2px
+    style Tests fill:#f5f5f5,stroke:#333,stroke-width:2px
+    style Format fill:#f5f5f5,stroke:#333,stroke-width:2px
+    style Lint fill:#f5f5f5,stroke:#333,stroke-width:2px
+    style Coverage fill:#f5f5f5,stroke:#333,stroke-width:2px
+    style Security fill:#f5f5f5,stroke:#333,stroke-width:2px
+    style QG fill:#bbdefb,stroke:#333,stroke-width:2px
+    style Vuln fill:#f5f5f5,stroke:#333,stroke-width:2px
+    style Maint fill:#f5f5f5,stroke:#333,stroke-width:2px
+    style Merge fill:#f5f5f5,stroke:#333,stroke-width:2px
+    style Tag fill:#f5f5f5,stroke:#333,stroke-width:2px
 ```
 
 ## Build and Test Process
@@ -71,6 +85,7 @@ sequenceDiagram
     Dev->>Script: Run Script
     Script->>Venv: Create & Activate
     activate Venv
+    Note over Venv: #e1bee7
     Venv->>Tests: Run Black
     Venv->>Tests: Run isort
     Venv->>Tests: Run Flake8
@@ -91,8 +106,11 @@ sequenceDiagram
     participant OIDC as OIDC Provider
     participant PyPI as PyPI
     
+    Note over GH,PyPI: Using muted colors for better readability
+    
     GH->>GA: Push Tag
     activate GA
+    Note over GA: #e1bee7
     GA->>OIDC: Request Token
     OIDC-->>GA: Issue Token
     GA->>PyPI: Verify Publisher
@@ -116,9 +134,11 @@ flowchart LR
         Git -.-> API[GitHub API]
     end
     
-    style App fill:#f9f,stroke:#333,stroke-width:2px
-    style Store fill:#bbf,stroke:#333,stroke-width:2px
-    style API fill:#fbf,stroke:#333,stroke-width:2px
+    style App fill:#e1bee7,stroke:#333,stroke-width:2px
+    style Store fill:#bbdefb,stroke:#333,stroke-width:2px
+    style API fill:#c8e6c9,stroke:#333,stroke-width:2px
+    style Lib fill:#f5f5f5,stroke:#333,stroke-width:2px
+    style Git fill:#f5f5f5,stroke:#333,stroke-width:2px
 ```
 
 ## Development Workflow
