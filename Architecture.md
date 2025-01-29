@@ -26,13 +26,13 @@ graph TB
     GT --> EH
     EH --> Logger
 
-    style GT fill:#e1bee7,stroke:#333,stroke-width:2px
-    style TV fill:#bbdefb,stroke:#333,stroke-width:2px
-    style EH fill:#c8e6c9,stroke:#333,stroke-width:2px
-    style M fill:#f5f5f5,stroke:#333,stroke-width:2px
-    style W fill:#f5f5f5,stroke:#333,stroke-width:2px
-    style L fill:#f5f5f5,stroke:#333,stroke-width:2px
-    style Logger fill:#f5f5f5,stroke:#333,stroke-width:2px
+    style GT fill:#d8d8d8,stroke:#2a2a2a,stroke-width:2px,color:#2a2a2a
+    style TV fill:#d8d8d8,stroke:#2a2a2a,stroke-width:2px,color:#2a2a2a
+    style EH fill:#d8d8d8,stroke:#2a2a2a,stroke-width:2px,color:#2a2a2a
+    style M fill:#e8e8e8,stroke:#2a2a2a,stroke-width:2px,color:#2a2a2a
+    style W fill:#e8e8e8,stroke:#2a2a2a,stroke-width:2px,color:#2a2a2a
+    style L fill:#e8e8e8,stroke:#2a2a2a,stroke-width:2px,color:#2a2a2a
+    style Logger fill:#e8e8e8,stroke:#2a2a2a,stroke-width:2px,color:#2a2a2a
 ```
 
 ## CI/CD Pipeline Flow
@@ -58,18 +58,18 @@ flowchart TD
     Merge --> Tag[Version Tag]
     Tag --> Publish[Publish to PyPI]
     
-    style PR fill:#e1bee7,stroke:#333,stroke-width:2px
-    style Publish fill:#c8e6c9,stroke:#333,stroke-width:2px
-    style Tests fill:#f5f5f5,stroke:#333,stroke-width:2px
-    style Format fill:#f5f5f5,stroke:#333,stroke-width:2px
-    style Lint fill:#f5f5f5,stroke:#333,stroke-width:2px
-    style Coverage fill:#f5f5f5,stroke:#333,stroke-width:2px
-    style Security fill:#f5f5f5,stroke:#333,stroke-width:2px
-    style QG fill:#bbdefb,stroke:#333,stroke-width:2px
-    style Vuln fill:#f5f5f5,stroke:#333,stroke-width:2px
-    style Maint fill:#f5f5f5,stroke:#333,stroke-width:2px
-    style Merge fill:#f5f5f5,stroke:#333,stroke-width:2px
-    style Tag fill:#f5f5f5,stroke:#333,stroke-width:2px
+    style PR fill:#d8d8d8,stroke:#2a2a2a,stroke-width:2px,color:#2a2a2a
+    style Publish fill:#d8d8d8,stroke:#2a2a2a,stroke-width:2px,color:#2a2a2a
+    style Tests fill:#e8e8e8,stroke:#2a2a2a,stroke-width:2px,color:#2a2a2a
+    style Format fill:#e8e8e8,stroke:#2a2a2a,stroke-width:2px,color:#2a2a2a
+    style Lint fill:#e8e8e8,stroke:#2a2a2a,stroke-width:2px,color:#2a2a2a
+    style Coverage fill:#e8e8e8,stroke:#2a2a2a,stroke-width:2px,color:#2a2a2a
+    style Security fill:#e8e8e8,stroke:#2a2a2a,stroke-width:2px,color:#2a2a2a
+    style QG fill:#d8d8d8,stroke:#2a2a2a,stroke-width:2px,color:#2a2a2a
+    style Vuln fill:#e8e8e8,stroke:#2a2a2a,stroke-width:2px,color:#2a2a2a
+    style Maint fill:#e8e8e8,stroke:#2a2a2a,stroke-width:2px,color:#2a2a2a
+    style Merge fill:#e8e8e8,stroke:#2a2a2a,stroke-width:2px,color:#2a2a2a
+    style Tag fill:#e8e8e8,stroke:#2a2a2a,stroke-width:2px,color:#2a2a2a
 ```
 
 ## Build and Test Process
@@ -134,11 +134,11 @@ flowchart LR
         Git -.-> API[GitHub API]
     end
     
-    style App fill:#e1bee7,stroke:#333,stroke-width:2px
-    style Store fill:#bbdefb,stroke:#333,stroke-width:2px
-    style API fill:#c8e6c9,stroke:#333,stroke-width:2px
-    style Lib fill:#f5f5f5,stroke:#333,stroke-width:2px
-    style Git fill:#f5f5f5,stroke:#333,stroke-width:2px
+    style App fill:#d8d8d8,stroke:#2a2a2a,stroke-width:2px,color:#2a2a2a
+    style Store fill:#d8d8d8,stroke:#2a2a2a,stroke-width:2px,color:#2a2a2a
+    style API fill:#d8d8d8,stroke:#2a2a2a,stroke-width:2px,color:#2a2a2a
+    style Lib fill:#e8e8e8,stroke:#2a2a2a,stroke-width:2px,color:#2a2a2a
+    style Git fill:#e8e8e8,stroke:#2a2a2a,stroke-width:2px,color:#2a2a2a
 ```
 
 ## Development Workflow
@@ -154,6 +154,58 @@ gitGraph
     merge feature
     commit id: "v1.0.0" tag: "v1.0.0"
     commit id: "fix" tag: "v1.0.1"
+```
+
+## Directory Structure
+
+```bash
+githubauthlib/
+.
+├── AUXILIARY.md
+├── LiICENSE
+├── PYPI.md
+├── README.md
+├── dist
+│   ├── githubauthlib-1.0.0-py3-none-any.whl
+│   └── githubauthlib-1.0.0.tar.gz
+├── docs
+│   ├── conf.py
+│   └── index.rst
+├── githubauthlib
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-313.pyc
+│   │   └── github_auth.cpython-313.pyc
+│   └── github_auth.py
+├── githubauthlib.egg-info
+│   ├── PKG-INFO
+│   ├── SOURCES.txt
+│   ├── dependency_links.txt
+│   └── top_level.txt
+├── htmlcov
+│   ├── class_index.html
+│   ├── coverage_html_cb_6fb7b396.js
+│   ├── favicon_32_cb_58284776.png
+│   ├── function_index.html
+│   ├── index.html
+│   ├── keybd_closed_cb_ce680311.png
+│   ├── status.json
+│   ├── style_cb_8e611ae1.css
+│   ├── z_8c61774e6aa2e2d1___init___py.html
+│   └── z_8c61774e6aa2e2d1_github_auth_py.html
+├── requirements.txt
+├── scripts
+│   ├── build_and_publish.sh
+│   └── test_and_lint.sh
+├── setup.py
+└── tests
+    ├── __init__.py
+    ├── __pycache__
+    │   ├── __init__.cpython-313.pyc
+    │   └── test_github_auth.cpython-313-pytest-8.3.4.pyc
+    └── test_github_auth.py
+
+10 directories, 34 files
 ```
 
 ## Key Components
@@ -183,22 +235,3 @@ gitGraph
    - OIDC authentication
    - Secure token handling
    - Automated vulnerability scanning
-
-## Directory Structure
-
-```
-githubauthlib/
-├── .github/
-│   ├── workflows/
-│   │   └── workflow.yml
-│   └── dependabot.yml
-├── scripts/
-│   └── build_and_publish.sh
-├── tests/
-│   └── test_*.py
-├── githubauthlib/
-│   ├── __init__.py
-│   └── core.py
-├── setup.py
-└── README.md
-``` 
