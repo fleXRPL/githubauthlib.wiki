@@ -12,6 +12,7 @@
 * [Development Setup](Development-Setup)
 * [Contributing Guidelines](Contributing)
 * [API Reference](API-Reference)
+* [Architecture](Architecture)
 
 ## Support
 

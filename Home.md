@@ -10,6 +10,7 @@ Welcome to the githubauthlib wiki! This library provides a secure and cross-plat
 - [Usage Guide](Usage)
 - [Configuration](Configuration)
 - [API Reference](API-Reference)
+- [Architecture](Architecture)
 - [Development Setup](Development-Setup)
 - [Contributing Guidelines](Contributing)
 - [Troubleshooting](Troubleshooting)
