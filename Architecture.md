@@ -5,6 +5,9 @@ This document outlines the architecture and workflows of the githubauthlib proje
 ## Component Architecture
 
 ```mermaid
+---
+title: Component Architecture
+---
 graph TB
     subgraph "Operating Systems"
         M[macOS Keychain]
@@ -76,16 +79,9 @@ flowchart TD
 
 ```mermaid
 sequenceDiagram
-    participant Dev as Developer
-    participant Script as build_and_publish.sh
-    participant Venv as Virtual Environment
-    participant Tests as Test Suite
-    participant Build as Build Process
-    
     Dev->>Script: Run Script
     Script->>Venv: Create & Activate
     activate Venv
-    Note over Venv: #e1bee7
     Venv->>Tests: Run Black
     Venv->>Tests: Run isort
     Venv->>Tests: Run Flake8
@@ -120,22 +116,11 @@ sequenceDiagram
 ## Security and Authentication Flow
 
 ```mermaid
-flowchart LR
-    subgraph "Local System"
-        App[Application] --> Lib[githubauthlib]
-        Lib --> Store[System Keychain]
-    end
-    
-    subgraph "GitHub"
-        Store -.-> Git[Git Credentials]
-        Git -.-> API[GitHub API]
-    end
-    
-    style App fill:#d8d8d8,stroke:#2a2a2a,stroke-width:2px,color:#2a2a2a
-    style Store fill:#d8d8d8,stroke:#2a2a2a,stroke-width:2px,color:#2a2a2a
-    style API fill:#d8d8d8,stroke:#2a2a2a,stroke-width:2px,color:#2a2a2a
-    style Lib fill:#e8e8e8,stroke:#2a2a2a,stroke-width:2px,color:#2a2a2a
-    style Git fill:#e8e8e8,stroke:#2a2a2a,stroke-width:2px,color:#2a2a2a
+graph LR
+    App-->Lib
+    Lib-->Store
+    Store-.->Git
+    Git-.->API
 ```
 
 ## Development Workflow
