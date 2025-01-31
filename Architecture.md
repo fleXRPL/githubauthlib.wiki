@@ -106,11 +106,8 @@ sequenceDiagram
     participant OIDC as OIDC Provider
     participant PyPI as PyPI
     
-    Note over GH,PyPI: Using muted colors for better readability
-    
     GH->>GA: Push Tag
     activate GA
-    Note over GA: #e1bee7
     GA->>OIDC: Request Token
     OIDC-->>GA: Issue Token
     GA->>PyPI: Verify Publisher
