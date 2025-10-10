@@ -9,16 +9,18 @@ This page documents all public APIs available in githubauthlib.
 ```python
 from githubauthlib import get_github_token
 
-def get_github_token() -> Optional[str]:
+def get_github_token() -> str:
     """
     Retrieves the GitHub token from the system's secure storage.
 
     Returns:
-        Optional[str]: The GitHub token if found and valid, None otherwise
+        str: The GitHub token if found and valid
 
     Raises:
-        CredentialHelperError: If there's an error accessing the credential helper
-        UnsupportedPlatformError: If the operating system is not supported
+        TokenNotFoundError: If no token is found in the system keychain
+        InvalidTokenError: If the retrieved token is invalid or malformed
+        PlatformNotSupportedError: If the current platform is not supported
+        CredentialHelperError: If credential helper operations fail
         GitHubAuthError: Base exception for GitHub authentication errors
     """
 ```
@@ -28,34 +30,48 @@ def get_github_token() -> Optional[str]:
 ```python
 try:
     token = get_github_token()
-    if token:
-        print("Token retrieved successfully")
+    print("Token retrieved successfully")
+    print(f"Token type: {token[:4]}_...")
+except TokenNotFoundError:
+    print("No token found in system keychain")
+except InvalidTokenError:
+    print("Invalid token format")
 except GitHubAuthError as e:
     print(f"Error: {e}")
 ```
 
-### validate_token()
+### \_validate_token()
 
 ```python
-from githubauthlib.github_auth import validate_token
+from githubauthlib.github_auth import _validate_token
 
-def validate_token(token: str) -> bool:
+def _validate_token(token: str) -> bool:
     """
     Validate the format of a GitHub token.
-    
+
     Args:
         token (str): The token to validate
-        
+
     Returns:
         bool: True if the token format is valid, False otherwise
+
+    Note:
+        This function validates personal (ghp_), organization (gho_),
+        and fine-grained (github_pat_) tokens.
     """
 ```
 
 #### Example Usage
 
 ```python
-token = "ghp_1234567890abcdef1234567890abcdef123456"
-is_valid = validate_token(token)
+# Test different token types
+personal_token = "ghp_1234567890abcdef1234567890abcdef123456"
+org_token = "gho_1234567890abcdef1234567890abcdef123456"
+fine_grained_token = "github_pat_1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef"
+
+print(f"Personal token valid: {_validate_token(personal_token)}")
+print(f"Organization token valid: {_validate_token(org_token)}")
+print(f"Fine-grained token valid: {_validate_token(fine_grained_token)}")
 ```
 
 ## Exceptions
@@ -68,19 +84,35 @@ class GitHubAuthError(Exception):
     pass
 ```
 
+### TokenNotFoundError
+
+```python
+class TokenNotFoundError(GitHubAuthError):
+    """Raised when no GitHub token is found in the system keychain."""
+    pass
+```
+
+### InvalidTokenError
+
+```python
+class InvalidTokenError(GitHubAuthError):
+    """Raised when the retrieved token is invalid or malformed."""
+    pass
+```
+
+### PlatformNotSupportedError
+
+```python
+class PlatformNotSupportedError(GitHubAuthError):
+    """Raised when the current platform is not supported."""
+    pass
+```
+
 ### CredentialHelperError
 
 ```python
 class CredentialHelperError(GitHubAuthError):
-    """Raised when there's an error with the credential helper."""
-    pass
-```
-
-### UnsupportedPlatformError
-
-```python
-class UnsupportedPlatformError(GitHubAuthError):
-    """Raised when the operating system is not supported."""
+    """Raised when credential helper operations fail."""
     pass
 ```
 
@@ -88,21 +120,21 @@ class UnsupportedPlatformError(GitHubAuthError):
 
 These functions are used internally but may be useful for debugging or extending the library:
 
-### _get_token_macos()
+### \_get_token_macos()
 
 ```python
 def _get_token_macos() -> Optional[str]:
     """Retrieve token from macOS keychain."""
 ```
 
-### _get_token_windows()
+### \_get_token_windows()
 
 ```python
 def _get_token_windows() -> Optional[str]:
     """Retrieve token from Windows Credential Manager."""
 ```
 
-### _get_token_linux()
+### \_get_token_linux()
 
 ```python
 def _get_token_linux() -> Optional[str]:
@@ -148,10 +180,12 @@ logger = logging.getLogger(__name__)
 The library supports the following platforms:
 
 - macOS (Darwin)
+
   - Uses `git credential-osxkeychain`
   - Requires Keychain Access
 
 - Windows
+
   - Uses Windows Credential Manager
   - Supports `manager`, `manager-core`, and `wincred` helpers
 
@@ -166,8 +200,10 @@ All errors inherit from `GitHubAuthError`:
 ```bash
 Exception
 └── GitHubAuthError
-    ├── CredentialHelperError
-    └── UnsupportedPlatformError
+    ├── TokenNotFoundError
+    ├── InvalidTokenError
+    ├── PlatformNotSupportedError
+    └── CredentialHelperError
 ```
 
 ## Best Practices
@@ -201,5 +237,5 @@ The current version can be accessed via:
 
 ```python
 from githubauthlib import __version__
-print(__version__)  # e.g., '1.0.0'
-``` 
+print(__version__)  # e.g., '2.0.1'
+```

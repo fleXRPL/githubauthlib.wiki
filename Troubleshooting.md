@@ -8,8 +8,8 @@ This guide covers common issues you might encounter when using githubauthlib and
 
 #### Symptoms
 
-- `get_github_token()` returns `None`
-- No error is raised, but no token is returned
+- `TokenNotFoundError` is raised
+- "GitHub access token not found" error message
 
 #### Possible Causes
 
@@ -76,6 +76,7 @@ password=ghp_your_token
 ##### Linux
 
 1. Check libsecret installation:
+
 ```bash
 which secret-tool
 ```
@@ -90,12 +91,13 @@ secret-tool lookup host github.com
 
 #### Symptoms
 
-- `UnsupportedPlatformError` is raised
+- `PlatformNotSupportedError` is raised
 - "Unsupported operating system" message
 
 #### Solutions
 
 1. Verify your operating system is supported:
+
    - macOS
    - Windows
    - Linux
@@ -113,15 +115,16 @@ sudo pacman -S libsecret             # Arch Linux
 
 #### Symptoms
 
-- Token validation fails
-- `validate_token()` returns `False`
+- `InvalidTokenError` is raised
+- "Invalid token format" error message
 
 #### Solutions
 
 1. Verify token format:
-   - Classic tokens: 40 hexadecimal characters
-   - Fine-grained tokens: `ghp_` prefix followed by 36 characters
-   - Server tokens: `ghs_` prefix followed by 36 characters
+
+   - Personal tokens: `ghp_` prefix followed by 36+ characters
+   - Organization tokens: `gho_` prefix followed by 36+ characters
+   - Fine-grained tokens: `github_pat_` prefix followed by 60+ characters
 
 2. Generate a new token:
    - Go to GitHub Settings > Developer settings > Personal access tokens
@@ -153,7 +156,7 @@ pip install githubauthlib
 3. Check Python version:
 
 ```bash
-python --version  # Should be 3.6 or higher
+python --version  # Should be 3.9 or higher
 ```
 
 ### Logging Issues
@@ -263,13 +266,33 @@ except CredentialHelperError as e:
         print(f"Unknown credential helper error: {e}")
 ```
 
-### UnsupportedPlatformError
+### PlatformNotSupportedError
 
 ```python
 try:
     token = get_github_token()
-except UnsupportedPlatformError as e:
+except PlatformNotSupportedError as e:
     print(f"System not supported: {platform.system()}")
+```
+
+### InvalidTokenError
+
+```python
+try:
+    token = get_github_token()
+except InvalidTokenError as e:
+    print("Token format is invalid")
+    print("Supported formats: ghp_, gho_, github_pat_")
+```
+
+### TokenNotFoundError
+
+```python
+try:
+    token = get_github_token()
+except TokenNotFoundError as e:
+    print("No token found in system keychain")
+    print("Configure Git credentials first")
 ```
 
 ## Performance Issues

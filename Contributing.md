@@ -38,6 +38,7 @@ This project adheres to the Contributor Covenant Code of Conduct. By participati
    ```
 
 2. Make your changes:
+
    - Write tests for new functionality
    - Update documentation as needed
    - Follow the coding style guidelines
@@ -105,7 +106,7 @@ def process_data(input_data: str, max_length: Optional[int] = None) -> list[str]
     """
     if not input_data:
         raise ValueError("Input data cannot be empty")
-    
+
     # Implementation
     return []
 ```
@@ -127,17 +128,17 @@ from githubauthlib import get_github_token, GitHubAuthError
 def test_get_github_token_success(mock_keychain):
     # Arrange
     mock_keychain.return_value = "valid_token"
-    
+
     # Act
     token = get_github_token()
-    
+
     # Assert
     assert token == "valid_token"
 
 def test_get_github_token_failure(mock_keychain):
     # Arrange
     mock_keychain.side_effect = GitHubAuthError("Failed to access keychain")
-    
+
     # Act & Assert
     with pytest.raises(GitHubAuthError):
         get_github_token()
@@ -163,6 +164,7 @@ Follow the Conventional Commits specification:
 - chore: Maintenance tasks
 
 Example:
+
 ```
 feat: Add Windows credential manager support
 

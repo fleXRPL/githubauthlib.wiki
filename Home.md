@@ -29,19 +29,54 @@ githubauthlib is a Python library designed to securely retrieve GitHub tokens fr
 ## Key Features
 
 - ✅ Cross-platform support (macOS, Windows, Linux)
-- 🔒 Secure token retrieval
-- ✨ Token validation
-- 🛡️ Comprehensive error handling
-- 📝 Detailed logging support
+- 🔒 Secure token retrieval with validation
+- ✨ Token format validation (personal, organization, fine-grained)
+- 🛡️ Comprehensive exception hierarchy for precise error handling
+- 📝 Structured logging support
+- 🔐 Robust credential parsing and sanitization
 
 ## System Requirements
 
-- Python 3.6 or higher
+- Python 3.9 or higher
 - Git with configured credentials
 - Platform-specific dependencies:
   - Linux: libsecret-tools
   - macOS: No additional requirements
   - Windows: No additional requirements
+
+## Breaking Changes in v2.0.1
+
+⚠️ **Important**: Version 2.0.1 introduces breaking changes from v1.x.x:
+
+- `get_github_token()` now raises specific exceptions instead of returning `None`
+- All error handling now uses structured logging instead of print statements
+- Token validation is now strict and validates format
+- Python 3.6, 3.7, and 3.8 support has been removed (EOL)
+- Added support for organization tokens (`gho_` prefix)
+
+### Migration Guide
+
+**Before (v1.x.x):**
+
+```python
+token = get_github_token()
+if token:
+    print("Success!")
+else:
+    print("Failed!")
+```
+
+**After (v2.0.1):**
+
+```python
+try:
+    token = get_github_token()
+    print("Success!")
+except TokenNotFoundError:
+    print("No token found!")
+except GitHubAuthError as e:
+    print(f"Error: {e}")
+```
 
 ## Getting Started
 

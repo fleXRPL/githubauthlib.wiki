@@ -29,7 +29,7 @@ pip install -e .
 
 ### Python Version
 
-- Python 3.6 or higher is required
+- Python 3.9 or higher is required
 - Verify your Python version:
 
   ```bash
@@ -37,6 +37,7 @@ pip install -e .
   ```
 
 ### Git Configuration
+
 - Git must be installed and configured with GitHub credentials
 - Verify Git installation:
   ```bash
@@ -46,6 +47,7 @@ pip install -e .
 ### Platform-Specific Requirements
 
 #### Linux
+
 Install libsecret-tools:
 
 ```bash
@@ -85,8 +87,18 @@ pip show githubauthlib
 3. Test basic functionality:
 
 ```python
-from githubauthlib import get_github_token
-print(get_github_token())  # Should return your token or None
+from githubauthlib import get_github_token, TokenNotFoundError, InvalidTokenError
+
+try:
+    token = get_github_token()
+    print("Token retrieved successfully!")
+    print(f"Token type: {token[:4]}_...")
+except TokenNotFoundError:
+    print("No token found in system keychain")
+except InvalidTokenError:
+    print("Invalid token format detected")
+except Exception as e:
+    print(f"Error: {e}")
 ```
 
 ## Development Installation
@@ -109,6 +121,7 @@ python -m pip install --upgrade pip
 ```
 
 2. Check for platform-specific issues:
+
    - Linux: Verify libsecret-tools installation
    - macOS: Ensure Keychain Access is working
    - Windows: Check Credential Manager access

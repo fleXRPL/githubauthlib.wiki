@@ -43,24 +43,24 @@ graph TB
 ```mermaid
 flowchart TD
     PR[Pull Request] --> Tests
-    
+
     subgraph "Quality Gates"
         Tests --> Format[Black Formatting]
         Format --> Lint[Flake8 Linting]
         Lint --> Coverage[100% Test Coverage]
         Coverage --> Security[Security Scan]
     end
-    
+
     subgraph "SonarCloud"
         Security --> QG[Quality Gate]
         QG --> Vuln[Vulnerability Check]
         Vuln --> Maint[Maintainability Check]
     end
-    
+
     QG --> Merge[Merge to Main]
     Merge --> Tag[Version Tag]
     Tag --> Publish[Publish to PyPI]
-    
+
     style PR fill:#d8d8d8,stroke:#2a2a2a,stroke-width:2px,color:#2a2a2a
     style Publish fill:#d8d8d8,stroke:#2a2a2a,stroke-width:2px,color:#2a2a2a
     style Tests fill:#e8e8e8,stroke:#2a2a2a,stroke-width:2px,color:#2a2a2a
@@ -101,7 +101,7 @@ sequenceDiagram
     participant GA as GitHub Actions
     participant OIDC as OIDC Provider
     participant PyPI as PyPI
-    
+
     GH->>GA: Push Tag
     activate GA
     GA->>OIDC: Request Token
@@ -193,22 +193,26 @@ githubauthlib/
 ## Key Components
 
 1. **Core Library**
+
    - Token retrieval from system keychains
    - Cross-platform compatibility
    - Error handling and logging
 
 2. **Build System**
+
    - Virtual environment management
    - Dependency handling
    - Package building
 
 3. **Quality Assurance**
+
    - Automated testing
    - Code formatting
    - Static analysis
    - Security scanning
 
 4. **CI/CD Pipeline**
+
    - GitHub Actions automation
    - SonarCloud integration
    - PyPI trusted publishing

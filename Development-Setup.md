@@ -72,9 +72,9 @@ Configure VS Code settings:
 
 ```json
 {
-    "python.formatting.provider": "black",
-    "editor.formatOnSave": true,
-    "python.sortImports.args": ["--profile", "black"]
+  "python.formatting.provider": "black",
+  "editor.formatOnSave": true,
+  "python.sortImports.args": ["--profile", "black"]
 }
 ```
 
@@ -137,6 +137,7 @@ python -m http.server -d _build/html
 ### VS Code
 
 1. Install extensions:
+
    - Python
    - Pylance
    - Python Test Explorer
@@ -146,12 +147,12 @@ python -m http.server -d _build/html
 
 ```json
 {
-    "python.linting.enabled": true,
-    "python.linting.pylintEnabled": true,
-    "python.testing.pytestEnabled": true,
-    "python.formatting.provider": "black",
-    "editor.formatOnSave": true,
-    "python.analysis.typeCheckingMode": "basic"
+  "python.linting.enabled": true,
+  "python.linting.pylintEnabled": true,
+  "python.testing.pytestEnabled": true,
+  "python.formatting.provider": "black",
+  "editor.formatOnSave": true,
+  "python.analysis.typeCheckingMode": "basic"
 }
 ```
 
@@ -159,6 +160,7 @@ python -m http.server -d _build/html
 
 1. Open project
 2. Configure interpreter:
+
    - Settings > Project > Python Interpreter
    - Add > Virtual Environment > Existing
    - Select `venv/bin/python`
@@ -243,18 +245,18 @@ Configure `.pre-commit-config.yaml`:
 
 ```yaml
 repos:
--   repo: https://github.com/psf/black
+  - repo: https://github.com/psf/black
     rev: 23.3.0
     hooks:
-    -   id: black
--   repo: https://github.com/pycqa/isort
+      - id: black
+  - repo: https://github.com/pycqa/isort
     rev: 5.12.0
     hooks:
-    -   id: isort
--   repo: https://github.com/pre-commit/mirrors-mypy
+      - id: isort
+  - repo: https://github.com/pre-commit/mirrors-mypy
     rev: v1.3.0
     hooks:
-    -   id: mypy
+      - id: mypy
 ```
 
 ## Debugging
@@ -265,28 +267,25 @@ Create `.vscode/launch.json`:
 
 ```json
 {
-    "version": "0.2.0",
-    "configurations": [
-        {
-            "name": "Python: Current File",
-            "type": "python",
-            "request": "launch",
-            "program": "${file}",
-            "console": "integratedTerminal",
-            "justMyCode": false
-        },
-        {
-            "name": "Python: Debug Tests",
-            "type": "python",
-            "request": "launch",
-            "program": "${workspaceFolder}/venv/bin/pytest",
-            "args": [
-                "-v",
-                "tests/"
-            ],
-            "console": "integratedTerminal"
-        }
-    ]
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Python: Current File",
+      "type": "python",
+      "request": "launch",
+      "program": "${file}",
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "Python: Debug Tests",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/venv/bin/pytest",
+      "args": ["-v", "tests/"],
+      "console": "integratedTerminal"
+    }
+  ]
 }
 ```
 
@@ -327,6 +326,7 @@ make html
 ### Creating a Release
 
 1. Update version:
+
    - `githubauthlib/__init__.py`
    - `setup.py`
 
